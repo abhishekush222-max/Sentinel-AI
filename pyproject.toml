@@ -1,0 +1,8 @@
+# Tells Vercel's Python runtime where the FastAPI application object lives.
+# Without this, Vercel only looks in index.py / app.py / main.py / server.py
+# and fails with FASTAPI_ENTRYPOINT_NOT_FOUND.
+#
+# Dependencies are installed from requirements.txt at the project root.
+
+[tool.vercel]
+entrypoint = "src.api.main:app"
