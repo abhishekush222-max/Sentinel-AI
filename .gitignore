@@ -1,0 +1,80 @@
+# --------------------------------------------------------------------------- #
+# Python
+# --------------------------------------------------------------------------- #
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.pytest_artifacts/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --------------------------------------------------------------------------- #
+# Virtual environments (never commit - recreate with `python -m venv .venv`)
+# --------------------------------------------------------------------------- #
+.venv/
+venv/
+env/
+ENV/
+
+# --------------------------------------------------------------------------- #
+# Secrets and local configuration - NEVER commit
+# --------------------------------------------------------------------------- #
+.env
+.env.*
+!.env.example
+.dev.vars
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# --------------------------------------------------------------------------- #
+# Dataset - PaySim is ~470 MB and must never be committed.
+# Download it yourself (see dataset/README.md); only the instructions ship.
+# --------------------------------------------------------------------------- #
+dataset/*.csv
+dataset/*.zip
+dataset/*.parquet
+dataset/*.feather
+dataset/*.h5
+
+# --------------------------------------------------------------------------- #
+# Runtime database - recreated automatically on first start.
+# Only database/.gitkeep is tracked.
+# --------------------------------------------------------------------------- #
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+
+# --------------------------------------------------------------------------- #
+# Note: the shipped model artifacts in models/ are committed on purpose
+# (sentinel_model.joblib ~1.9 MB, metrics.json, DEMO_NOTICE.txt) so a fresh
+# clone runs without retraining. Anything else large should stay local.
+# --------------------------------------------------------------------------- #
+models/*.pkl
+models/*.zip
+
+# --------------------------------------------------------------------------- #
+# Logs, caches and editor / OS noise
+# --------------------------------------------------------------------------- #
+*.log
+logs/
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+notebooks/.ipynb_checkpoints/
