@@ -293,7 +293,7 @@ def predict(payload: TransactionInput, request: Request) -> PredictionResponse:
 def transactions(
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
-    risk_level: str | None = Query(None, pattern="^(?i)(low|medium|high|all)$"),
+    risk_level: str | None = Query(None, pattern="(?i)^(low|medium|high|all)$"),
     flagged_only: bool = Query(False),
     search: str | None = Query(None, max_length=64),
     min_score: float | None = Query(None, ge=0, le=100),
